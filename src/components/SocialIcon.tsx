@@ -22,7 +22,7 @@ export function SocialIcon({ platform, className = "h-5 w-5" }: { platform: Soci
   switch (platform) {
     case "instagram":
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className} aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={className} aria-hidden="true">
           <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
           <circle cx="12" cy="12" r="4.2" />
           <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
@@ -78,7 +78,7 @@ export function SocialIcon({ platform, className = "h-5 w-5" }: { platform: Soci
       );
     case "email":
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className} aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={className} aria-hidden="true">
           <rect x="3" y="5" width="18" height="14" rx="2.5" />
           <path d="m4 7 8 6 8-6" />
         </svg>
@@ -86,7 +86,7 @@ export function SocialIcon({ platform, className = "h-5 w-5" }: { platform: Soci
     case "website":
     default:
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className} aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={className} aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
           <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" />
         </svg>

@@ -153,7 +153,7 @@ export async function claimUsernameForUser(input: {
         bio,
         `${displayName} avatar`,
         JSON.stringify(DEFAULT_THEME),
-        "inter",
+        "geist",
         "glass",
         JSON.stringify(DEFAULT_BACKGROUND),
       ],

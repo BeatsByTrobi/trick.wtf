@@ -1,22 +1,22 @@
 import type { ButtonStyle, ProfileBackground, ProfileTheme } from "@/lib/types";
 
 export const DEFAULT_THEME: ProfileTheme = {
-  preset: "obsidian-glass",
+  preset: "graphite",
   mode: "dark",
-  accentColor: "#a855f7",
-  textColor: "#f8fafc",
-  mutedColor: "#94a3b8",
-  cardColor: "rgba(15, 17, 26, 0.72)",
-  cardBorderColor: "rgba(255, 255, 255, 0.1)",
-  buttonBg: "rgba(255, 255, 255, 0.06)",
-  buttonText: "#f8fafc",
-  glowColor: "rgba(168, 85, 247, 0.28)",
+  accentColor: "#ededed",
+  textColor: "#ededed",
+  mutedColor: "#a1a1a6",
+  cardColor: "#19191b",
+  cardBorderColor: "rgba(237, 237, 237, 0.08)",
+  buttonBg: "#232325",
+  buttonText: "#ededed",
+  glowColor: "transparent",
   hideBranding: false,
 };
 
 export const DEFAULT_BACKGROUND: ProfileBackground = {
-  type: "gradient",
-  value: "radial-gradient(circle at 20% 15%, rgba(168, 85, 247, 0.24), transparent 48%), radial-gradient(circle at 80% 85%, rgba(56, 189, 248, 0.16), transparent 45%), #07080d",
+  type: "solid",
+  value: "#141415",
   overlayOpacity: 0,
 };
 
@@ -41,11 +41,11 @@ export function getButtonStyleClasses(buttonStyle: ButtonStyle): string {
     case "square":
       return "rounded-none border";
     case "outline":
-      return "rounded-xl border-2 bg-transparent";
+      return "rounded-lg border bg-transparent";
     case "rounded":
       return "rounded-full border";
     case "glass":
     default:
-      return "rounded-2xl border backdrop-blur-md";
+      return "rounded-lg border";
   }
 }

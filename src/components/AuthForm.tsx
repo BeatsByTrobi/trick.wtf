@@ -1,9 +1,10 @@
 "use client";
 
-import { CheckCircle2, KeyRound, Loader2, Mail, Sparkles, XCircle } from "lucide-react";
+import { KeyRound, Loader2, Mail } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { BrandMark } from "@/components/BrandMark";
 
 interface AuthFormProps {
   mode: "signup" | "login";
@@ -39,7 +40,7 @@ export function AuthForm({ mode, initialUsername = "", initialError = "", hostLa
 
     const controller = new AbortController();
     setUsernameStatus("checking");
-    setUsernameMessage("Checking availability...");
+    setUsernameMessage("Checking availability");
 
     const timer = setTimeout(async () => {
       try {
@@ -57,14 +58,14 @@ export function AuthForm({ mode, initialUsername = "", initialError = "", hostLa
           setUsernameMessage(`${hostLabel}/${data.normalized} is available`);
         } else {
           setUsernameStatus("unavailable");
-          setUsernameMessage(data.reason || "This username is unavailable.");
+          setUsernameMessage((data.reason || "This handle is unavailable").replace(/\.$/, ""));
         }
       } catch (err: unknown) {
         if ((err as { name?: string })?.name === "AbortError") {
           return;
         }
         setUsernameStatus("unavailable");
-        setUsernameMessage("Unable to check availability.");
+        setUsernameMessage("Unable to check availability");
       }
     }, 220);
 
@@ -102,7 +103,7 @@ export function AuthForm({ mode, initialUsername = "", initialError = "", hostLa
       };
 
       if (!res.ok) {
-        setError(data.error || "Something went wrong. Please try again.");
+        setError((data.error || "Something went wrong").replace(/\.$/, ""));
         setSubmitting(false);
         return;
       }
@@ -117,7 +118,7 @@ export function AuthForm({ mode, initialUsername = "", initialError = "", hostLa
       }
       router.refresh();
     } catch {
-      setError("Network error. Please try again.");
+      setError("Network error, please try again");
       setSubmitting(false);
     }
   }
@@ -145,52 +146,55 @@ export function AuthForm({ mode, initialUsername = "", initialError = "", hostLa
       };
 
       if (!res.ok) {
-        setError(data.error || "Could not send magic link.");
+        setError((data.error || "Could not send sign-in link").replace(/\.$/, ""));
       } else {
-        setMagicMessage(data.message || "Magic link sent.");
+        setMagicMessage((data.message || "Check your inbox for a one-time link").replace(/\.$/, ""));
         if (data.devMagicLink) {
           setDevMagicLink(data.devMagicLink);
         }
       }
     } catch {
-      setError("Network error. Please try again.");
+      setError("Network error, please try again");
     } finally {
       setSubmitting(false);
     }
   }
 
   return (
-    <div className="w-full max-w-md rounded-3xl border border-white/10 bg-[#0f111a]/90 p-7 shadow-2xl backdrop-blur-xl sm:p-8">
-      <div className="mb-6 text-center">
-        <Link href="/" className="inline-flex items-center gap-2 font-semibold text-white">
-          <span className="h-2.5 w-2.5 rounded-full bg-purple-400" />
+    <div className="w-full max-w-md rounded-2xl border border-[#ededed]/[0.08] bg-[#19191b] p-8">
+      <div className="mb-6">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-base font-medium leading-none text-[#ededed]"
+        >
+          <BrandMark className="h-4 w-4 text-[#ededed]" />
           <span>{hostLabel}</span>
         </Link>
-        <h1 className="mt-4 text-2xl font-semibold tracking-tight text-white">
-          {mode === "signup" ? "Claim your profile" : "Welcome back"}
+        <h1 className="mt-6 text-2xl font-medium leading-8 text-[#ededed]">
+          {mode === "signup" ? "Create your account" : `Log in to ${hostLabel}`}
         </h1>
-        <p className="mt-1.5 text-sm text-slate-400">
+        <p className="mt-1 text-sm leading-5 text-[#a1a1a6]">
           {mode === "signup"
-            ? "Create your account and go live in seconds."
-            : "Sign in with your password or a one-time magic link."}
+            ? "Reserve your handle and publish immediately"
+            : "Sign in with a password or a one-time email link"}
         </p>
       </div>
 
-      <div className="mb-6 grid grid-cols-2 gap-1 rounded-xl border border-white/10 bg-white/[0.03] p-1 text-xs font-medium">
+      <div className="mb-6 grid grid-cols-2 gap-1 rounded-xl border border-[#ededed]/[0.08] bg-[#141415] p-1 text-xs font-medium">
         <button
           type="button"
           onClick={() => {
             setMethod("password");
             setError("");
           }}
-          className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-2 transition ${
+          className={`inline-flex h-8 items-center justify-center gap-2 rounded-lg transition-colors duration-150 ${
             method === "password"
-              ? "bg-white text-slate-950 shadow-sm"
-              : "text-slate-400 hover:text-white"
+              ? "bg-[#232325] text-[#ededed] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+              : "text-[#85858b] hover:text-[#ededed]"
           }`}
         >
-          <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
-          Password
+          <KeyRound className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+          <span>Password</span>
         </button>
         <button
           type="button"
@@ -198,23 +202,24 @@ export function AuthForm({ mode, initialUsername = "", initialError = "", hostLa
             setMethod("magic");
             setError("");
           }}
-          className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-2 transition ${
+          className={`inline-flex h-8 items-center justify-center gap-2 rounded-lg transition-colors duration-150 ${
             method === "magic"
-              ? "bg-white text-slate-950 shadow-sm"
-              : "text-slate-400 hover:text-white"
+              ? "bg-[#232325] text-[#ededed] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+              : "text-[#85858b] hover:text-[#ededed]"
           }`}
         >
-          <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-          Magic link
+          <Mail className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+          <span>Email link</span>
         </button>
       </div>
 
       {error && (
         <div
           role="alert"
-          className="mb-4 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200"
+          className="mb-4 flex items-center gap-2 rounded-lg border border-[#e5484d]/30 bg-[#e5484d]/10 px-3 py-2 text-xs text-[#ededed]"
         >
-          {error}
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#e5484d]" />
+          <span>{error}</span>
         </div>
       )}
 
@@ -222,42 +227,42 @@ export function AuthForm({ mode, initialUsername = "", initialError = "", hostLa
         <form onSubmit={handlePasswordSubmit} className="space-y-4">
           {mode === "signup" && (
             <div>
-              <label htmlFor="signup-username" className="block text-xs font-medium text-slate-300">
-                Username
+              <label htmlFor="signup-username" className="block text-xs font-normal text-[#a1a1a6]">
+                Handle
               </label>
-              <div className="mt-1.5 flex items-center rounded-xl border border-white/15 bg-white/[0.03] px-3 focus-within:border-purple-400">
-                <span className="font-mono text-xs text-slate-400">{hostLabel}/</span>
+              <div className="mt-2 flex h-10 items-center rounded-lg border border-[#ededed]/[0.08] bg-[#232325] px-3 transition-colors duration-150 focus-within:border-[#ededed]/[0.24]">
+                <span className="font-mono text-xs text-[#85858b]">{hostLabel}/</span>
                 <input
                   id="signup-username"
                   type="text"
                   value={username}
                   onChange={(event) => setUsername(event.target.value)}
-                  placeholder="yourname"
+                  placeholder="username"
                   autoCapitalize="none"
                   autoComplete="username"
                   spellCheck={false}
                   required
-                  className="w-full bg-transparent py-2.5 pl-0.5 font-mono text-sm text-white placeholder:text-slate-500 focus:outline-none"
+                  className="h-full w-full bg-transparent pl-0.5 font-mono text-sm text-[#ededed] placeholder:text-[#85858b] focus:outline-none"
                 />
               </div>
               {usernameMessage && (
-                <p className="mt-1.5 flex items-center gap-1.5 text-xs">
+                <p className="mt-2 flex items-center gap-2 text-xs">
                   {usernameStatus === "checking" && (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin text-slate-400" aria-hidden="true" />
+                    <Loader2 className="h-4 w-4 animate-spin text-[#85858b]" strokeWidth={1.5} aria-hidden="true" />
                   )}
                   {usernameStatus === "available" && (
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#4cc38a]" />
                   )}
                   {usernameStatus === "unavailable" && (
-                    <XCircle className="h-3.5 w-3.5 text-rose-400" aria-hidden="true" />
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#e5484d]" />
                   )}
                   <span
                     className={
                       usernameStatus === "available"
-                        ? "text-emerald-400"
+                        ? "font-mono text-[#ededed]"
                         : usernameStatus === "unavailable"
-                          ? "text-rose-400"
-                          : "text-slate-400"
+                          ? "text-[#e5484d]"
+                          : "text-[#85858b]"
                     }
                   >
                     {usernameMessage}
@@ -269,8 +274,8 @@ export function AuthForm({ mode, initialUsername = "", initialError = "", hostLa
 
           {mode === "signup" && (
             <div>
-              <label htmlFor="signup-display-name" className="block text-xs font-medium text-slate-300">
-                Display name <span className="text-slate-500">(optional)</span>
+              <label htmlFor="signup-display-name" className="block text-xs font-normal text-[#a1a1a6]">
+                Display name (optional)
               </label>
               <input
                 id="signup-display-name"
@@ -279,14 +284,14 @@ export function AuthForm({ mode, initialUsername = "", initialError = "", hostLa
                 value={displayName}
                 onChange={(event) => setDisplayName(event.target.value)}
                 placeholder="Nova Reyes"
-                className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/[0.03] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-purple-400 focus:outline-none"
+                className="mt-2 h-10 w-full rounded-lg border border-[#ededed]/[0.08] bg-[#232325] px-3 text-sm text-[#ededed] placeholder:text-[#85858b] transition-colors duration-150 focus:border-[#ededed]/[0.24] focus:outline-none"
               />
             </div>
           )}
 
           <div>
-            <label htmlFor="auth-email" className="block text-xs font-medium text-slate-300">
-              Email address
+            <label htmlFor="auth-email" className="block text-xs font-normal text-[#a1a1a6]">
+              Email
             </label>
             <input
               id="auth-email"
@@ -295,13 +300,13 @@ export function AuthForm({ mode, initialUsername = "", initialError = "", hostLa
               autoComplete="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              placeholder="you@example.com"
-              className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/[0.03] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-purple-400 focus:outline-none"
+              placeholder="name@domain.com"
+              className="mt-2 h-10 w-full rounded-lg border border-[#ededed]/[0.08] bg-[#232325] px-3 text-sm text-[#ededed] placeholder:text-[#85858b] transition-colors duration-150 focus:border-[#ededed]/[0.24] focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="auth-password" className="block text-xs font-medium text-slate-300">
+            <label htmlFor="auth-password" className="block text-xs font-normal text-[#a1a1a6]">
               Password
             </label>
             <input
@@ -313,7 +318,7 @@ export function AuthForm({ mode, initialUsername = "", initialError = "", hostLa
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               placeholder="At least 8 characters"
-              className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/[0.03] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-purple-400 focus:outline-none"
+              className="mt-2 h-10 w-full rounded-lg border border-[#ededed]/[0.08] bg-[#232325] px-3 text-sm text-[#ededed] placeholder:text-[#85858b] transition-colors duration-150 focus:border-[#ededed]/[0.24] focus:outline-none"
             />
           </div>
 
@@ -323,17 +328,17 @@ export function AuthForm({ mode, initialUsername = "", initialError = "", hostLa
               submitting ||
               (mode === "signup" && (usernameStatus === "unavailable" || usernameStatus === "checking"))
             }
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-purple-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-purple-400 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#ededed] px-4 text-sm font-medium text-[#141415] transition-[background-color,opacity,transform] duration-150 ease-[var(--ease-out-quint)] hover:bg-white active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
           >
-            {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-            {mode === "signup" ? "Create account & claim link" : "Log in"}
+            {submitting && <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} aria-hidden="true" />}
+            <span>{mode === "signup" ? "Create account" : "Log in"}</span>
           </button>
         </form>
       ) : (
         <form onSubmit={handleMagicSubmit} className="space-y-4">
           <div>
-            <label htmlFor="magic-email" className="block text-xs font-medium text-slate-300">
-              Email address
+            <label htmlFor="magic-email" className="block text-xs font-normal text-[#a1a1a6]">
+              Email
             </label>
             <input
               id="magic-email"
@@ -342,31 +347,30 @@ export function AuthForm({ mode, initialUsername = "", initialError = "", hostLa
               autoComplete="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              placeholder="you@example.com"
-              className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/[0.03] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-purple-400 focus:outline-none"
+              placeholder="name@domain.com"
+              className="mt-2 h-10 w-full rounded-lg border border-[#ededed]/[0.08] bg-[#232325] px-3 text-sm text-[#ededed] placeholder:text-[#85858b] transition-colors duration-150 focus:border-[#ededed]/[0.24] focus:outline-none"
             />
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-purple-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-purple-400 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#ededed] px-4 text-sm font-medium text-[#141415] transition-[background-color,opacity,transform] duration-150 ease-[var(--ease-out-quint)] hover:bg-white active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
           >
-            {submitting ? (
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-            ) : (
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
-            )}
-            Send magic link
+            {submitting && <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} aria-hidden="true" />}
+            <span>Send sign-in link</span>
           </button>
 
           {magicMessage && (
-            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs text-emerald-200">
-              <p>{magicMessage}</p>
+            <div className="rounded-lg border border-[#ededed]/[0.08] bg-[#141415] p-4 text-xs text-[#a1a1a6]">
+              <p className="flex items-center gap-2 text-[#ededed]">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#4cc38a]" />
+                <span>{magicMessage}</span>
+              </p>
               {devMagicLink && (
                 <a
                   href={devMagicLink}
-                  className="mt-2 inline-flex items-center gap-1 font-semibold text-white underline decoration-emerald-400 underline-offset-4 hover:text-emerald-200"
+                  className="mt-3 inline-block font-mono text-xs text-[#ededed] underline decoration-[#ededed]/30 underline-offset-4 transition-colors duration-150 hover:decoration-[#ededed]"
                 >
                   Open local dev sign-in link
                 </a>
@@ -376,19 +380,19 @@ export function AuthForm({ mode, initialUsername = "", initialError = "", hostLa
         </form>
       )}
 
-      <p className="mt-6 text-center text-xs text-slate-400">
+      <p className="mt-6 border-t border-[#ededed]/[0.08] pt-6 text-xs text-[#85858b]">
         {mode === "signup" ? (
           <>
             Already have an account?{" "}
-            <Link href="/login" className="font-medium text-purple-300 hover:text-purple-200">
+            <Link href="/login" className="text-[#ededed] transition-colors duration-150 hover:underline">
               Log in
             </Link>
           </>
         ) : (
           <>
             New to {hostLabel}?{" "}
-            <Link href="/signup" className="font-medium text-purple-300 hover:text-purple-200">
-              Claim your link
+            <Link href="/signup" className="text-[#ededed] transition-colors duration-150 hover:underline">
+              Claim a handle
             </Link>
           </>
         )}

@@ -22,7 +22,7 @@ export default async function OnboardingPage({
   const initialUsername = typeof params.username === "string" ? params.username : "";
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-[#07080d] px-4 py-12">
+    <main className="flex min-h-dvh items-center justify-center bg-[#141415] px-6 py-12">
       <OnboardingForm initialUsername={initialUsername} hostLabel={SITE_NAME} />
     </main>
   );
