@@ -24,15 +24,13 @@ const DEMO_PROFILES: DemoSeedProfile[] = [
     plan: "pro",
     username: "nova",
     displayName: "Nova Reyes",
-    bio: "Electronic producer & visual director. Synth packs, live sets, and late-night mixes.",
+    bio: "Electronic producer and visual director. Synth packs, live sets, and studio recordings.",
     location: "Berlin, DE",
     pronouns: "she/her",
     verified: true,
     buttonStyle: "glass",
     theme: {
       ...DEFAULT_THEME,
-      accentColor: "#a855f7",
-      glowColor: "rgba(168, 85, 247, 0.3)",
     },
     background: DEFAULT_BACKGROUND,
     socials: [
@@ -43,10 +41,10 @@ const DEMO_PROFILES: DemoSeedProfile[] = [
       { platform: "x", url: "https://x.com" },
     ],
     links: [
-      { title: "Midnight Frequencies EP — Stream Everywhere", url: "https://open.spotify.com", icon: "music" },
-      { title: "Analog Drum & Synth Pack Vol. 4", url: "https://bandcamp.com", icon: "sparkles" },
-      { title: "Boiler Session Live Visuals (4K)", url: "https://youtube.com", icon: "play" },
-      { title: "Bookings & Press Kit", url: "https://trick.wtf", icon: "mail" },
+      { title: "Midnight Frequencies EP", url: "https://open.spotify.com", icon: "music" },
+      { title: "Analog Drum Pack Vol. 4", url: "https://bandcamp.com", icon: "box" },
+      { title: "Berlin Live Set (4K Recording)", url: "https://youtube.com", icon: "play" },
+      { title: "Bookings and press kit", url: "https://trick.wtf", icon: "mail" },
     ],
   },
   {
@@ -54,23 +52,15 @@ const DEMO_PROFILES: DemoSeedProfile[] = [
     plan: "pro",
     username: "kaizen",
     displayName: "Kaizen Dev",
-    bio: "Building open-source developer tools, shaders, and fast web apps.",
+    bio: "Open-source developer tools, graphics shaders, and fast web software.",
     location: "Tokyo, JP",
     pronouns: "he/him",
     verified: true,
     buttonStyle: "outline",
     theme: {
       ...DEFAULT_THEME,
-      preset: "cobalt-signal",
-      accentColor: "#38bdf8",
-      glowColor: "rgba(56, 189, 248, 0.28)",
-      cardBorderColor: "rgba(56, 189, 248, 0.22)",
     },
-    background: {
-      type: "gradient",
-      value:
-        "radial-gradient(circle at 80% 12%, rgba(56, 189, 248, 0.24), transparent 46%), radial-gradient(circle at 18% 82%, rgba(99, 102, 241, 0.2), transparent 48%), #050811",
-    },
+    background: DEFAULT_BACKGROUND,
     socials: [
       { platform: "github", url: "https://github.com" },
       { platform: "x", url: "https://x.com" },
@@ -78,9 +68,9 @@ const DEMO_PROFILES: DemoSeedProfile[] = [
       { platform: "discord", url: "https://discord.com" },
     ],
     links: [
-      { title: "GitHub — Open Source Projects", url: "https://github.com", icon: "code" },
-      { title: "Shader Playground & Notes", url: "https://github.com", icon: "terminal" },
-      { title: "Weekly Systems Newsletter", url: "https://substack.com", icon: "book" },
+      { title: "GitHub repositories", url: "https://github.com", icon: "code" },
+      { title: "WebGPU shader notes", url: "https://github.com", icon: "terminal" },
+      { title: "Systems engineering journal", url: "https://substack.com", icon: "book" },
     ],
   },
   {
@@ -88,23 +78,15 @@ const DEMO_PROFILES: DemoSeedProfile[] = [
     plan: "free",
     username: "vesper",
     displayName: "Vesper",
-    bio: "3D motion artist & streamer. Live Tue/Thu/Sun with Blender + Unreal builds.",
+    bio: "3D motion designer and broadcaster. Live sessions with Blender and Unreal Engine.",
     location: "Amsterdam, NL",
     pronouns: "they/them",
     verified: false,
     buttonStyle: "rounded",
     theme: {
       ...DEFAULT_THEME,
-      preset: "ember-noir",
-      accentColor: "#f43f5e",
-      glowColor: "rgba(244, 63, 94, 0.26)",
-      cardBorderColor: "rgba(244, 63, 94, 0.2)",
     },
-    background: {
-      type: "gradient",
-      value:
-        "radial-gradient(circle at 25% 18%, rgba(244, 63, 94, 0.22), transparent 46%), radial-gradient(circle at 82% 80%, rgba(251, 146, 60, 0.14), transparent 46%), #0a060a",
-    },
+    background: DEFAULT_BACKGROUND,
     socials: [
       { platform: "twitch", url: "https://twitch.tv" },
       { platform: "tiktok", url: "https://tiktok.com" },
@@ -112,9 +94,9 @@ const DEMO_PROFILES: DemoSeedProfile[] = [
       { platform: "discord", url: "https://discord.com" },
     ],
     links: [
-      { title: "Watch Live on Twitch", url: "https://twitch.tv", icon: "tv" },
-      { title: "3D Scene Files & Assets", url: "https://gumroad.com", icon: "box" },
-      { title: "Join the Community Discord", url: "https://discord.com", icon: "message" },
+      { title: "Live stream schedule", url: "https://twitch.tv", icon: "tv" },
+      { title: "Blender scene files", url: "https://gumroad.com", icon: "box" },
+      { title: "Community Discord server", url: "https://discord.com", icon: "message" },
     ],
   },
 ];
@@ -154,7 +136,7 @@ async function runSeed(): Promise<void> {
         verified,
         published
       )
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, 'inter', $9, $10::jsonb, $11, TRUE)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, 'geist', $9, $10::jsonb, $11, TRUE)
       RETURNING id`,
       [
         userId,

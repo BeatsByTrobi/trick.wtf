@@ -34,41 +34,41 @@ export function DashboardActions({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-2.5">
+    <div className="flex flex-wrap items-center gap-2">
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-medium text-slate-100 transition hover:bg-white/10"
+        className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#ededed]/[0.08] bg-[#232325] px-3 text-xs font-normal text-[#ededed] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors duration-150 hover:border-[#ededed]/[0.16]"
       >
         {copied ? (
           <>
-            <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-            Copied
+            <Check className="h-4 w-4 text-[#4cc38a]" strokeWidth={1.5} aria-hidden="true" />
+            <span>Copied</span>
           </>
         ) : (
           <>
-            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-            Copy link
+            <Copy className="h-4 w-4 text-[#85858b]" strokeWidth={1.5} aria-hidden="true" />
+            <span>Copy link</span>
           </>
         )}
       </button>
 
       <Link
         href={`/${username}`}
-        className="inline-flex items-center gap-2 rounded-xl bg-purple-500 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-purple-400"
+        className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#ededed] px-3 text-xs font-medium text-[#141415] transition-colors duration-150 hover:bg-white"
       >
-        View public page
-        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+        <span>Open page</span>
+        <ExternalLink className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
       </Link>
 
       <button
         type="button"
         onClick={handleSignOut}
         disabled={signingOut}
-        className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 px-3 py-2 text-xs font-medium text-slate-400 transition hover:border-white/20 hover:text-white disabled:opacity-50"
+        className="inline-flex h-9 items-center gap-2 rounded-lg px-3 text-xs font-normal text-[#85858b] transition-colors duration-150 hover:text-[#ededed] disabled:opacity-50"
       >
-        <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-        Sign out
+        <LogOut className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+        <span>Sign out</span>
       </button>
     </div>
   );

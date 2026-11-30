@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, CheckCircle2, Loader2, XCircle } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -27,7 +27,7 @@ export function UsernameClaimInput({ hostLabel }: { hostLabel: string }) {
     }
 
     const controller = new AbortController();
-    setState((prev) => ({ ...prev, status: "checking", message: "Checking availability..." }));
+    setState((prev) => ({ ...prev, status: "checking", message: "Checking availability" }));
 
     const timer = setTimeout(async () => {
       try {
@@ -45,7 +45,7 @@ export function UsernameClaimInput({ hostLabel }: { hostLabel: string }) {
         if (!res.ok) {
           setState({
             status: "unavailable",
-            message: data.error || "Could not check username right now.",
+            message: (data.error || "Could not check username right now").replace(/\.$/, ""),
             normalized: trimmed.toLowerCase(),
           });
           return;
@@ -60,7 +60,7 @@ export function UsernameClaimInput({ hostLabel }: { hostLabel: string }) {
         } else {
           setState({
             status: "unavailable",
-            message: data.reason || "This username is unavailable.",
+            message: (data.reason || "This handle is unavailable").replace(/\.$/, ""),
             normalized: data.normalized ?? trimmed.toLowerCase(),
           });
         }
@@ -70,7 +70,7 @@ export function UsernameClaimInput({ hostLabel }: { hostLabel: string }) {
         }
         setState({
           status: "unavailable",
-          message: "Unable to check availability.",
+          message: "Unable to check availability",
           normalized: trimmed.toLowerCase(),
         });
       }
@@ -93,55 +93,55 @@ export function UsernameClaimInput({ hostLabel }: { hostLabel: string }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="w-full max-w-xl">
-      <div className="flex flex-col gap-2.5 rounded-2xl border border-white/15 bg-[#0f111a]/90 p-2 shadow-2xl backdrop-blur-xl sm:flex-row sm:items-center">
-        <div className="flex min-w-0 flex-1 items-center pl-3">
-          <span className="shrink-0 font-mono text-sm text-slate-400">{hostLabel}/</span>
+    <form onSubmit={handleSubmit} className="w-full max-w-lg">
+      <div className="flex flex-col gap-2 rounded-2xl border border-[#ededed]/[0.08] bg-[#19191b] p-2 transition-colors duration-150 focus-within:border-[#ededed]/[0.18] sm:flex-row sm:items-center">
+        <div className="flex h-11 min-w-0 flex-1 items-center rounded-lg bg-[#232325] px-3">
+          <span className="shrink-0 font-mono text-sm text-[#85858b]">{hostLabel}/</span>
           <input
             type="text"
             name="username"
             value={value}
             onChange={(event) => setValue(event.target.value)}
-            placeholder="yourname"
+            placeholder="username"
             autoComplete="off"
             autoCapitalize="none"
             spellCheck={false}
             aria-label="Choose your username"
-            className="w-full min-w-0 bg-transparent py-2.5 pr-3 font-mono text-sm text-white placeholder:text-slate-500 focus:outline-none"
+            className="h-full w-full min-w-0 bg-transparent pl-0.5 font-mono text-sm text-[#ededed] placeholder:text-[#85858b] focus:outline-none"
           />
         </div>
         <button
           type="submit"
           disabled={state.status === "unavailable" || state.status === "checking"}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-purple-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-purple-400 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#ededed] px-5 text-sm font-medium text-[#141415] transition-[background-color,opacity,transform] duration-150 ease-[var(--ease-out-quint)] hover:bg-white active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
         >
-          Claim link
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <span>Claim link</span>
+          <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
         </button>
       </div>
 
-      <div className="mt-2.5 flex min-h-[22px] items-center gap-1.5 px-1 text-xs" aria-live="polite">
+      <div className="mt-3 flex h-5 items-center gap-2 px-1 text-xs" aria-live="polite">
         {state.status === "checking" && (
           <>
-            <Loader2 className="h-3.5 w-3.5 animate-spin text-slate-400" aria-hidden="true" />
-            <span className="text-slate-400">{state.message}</span>
+            <Loader2 className="h-4 w-4 animate-spin text-[#85858b]" strokeWidth={1.5} aria-hidden="true" />
+            <span className="text-[#85858b]">{state.message}</span>
           </>
         )}
         {state.status === "available" && (
           <>
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-            <span className="text-emerald-400">{state.message}</span>
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#4cc38a]" />
+            <span className="font-mono text-[#ededed]">{state.message}</span>
           </>
         )}
         {state.status === "unavailable" && (
           <>
-            <XCircle className="h-3.5 w-3.5 text-rose-400" aria-hidden="true" />
-            <span className="text-rose-400">{state.message}</span>
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#e5484d]" />
+            <span className="text-[#e5484d]">{state.message}</span>
           </>
         )}
         {state.status === "idle" && (
-          <span className="text-slate-500">
-            3–30 chars · letters, numbers, dots, and underscores
+          <span className="text-[#85858b]">
+            3–30 characters, letters, numbers, dots, and underscores
           </span>
         )}
       </div>
